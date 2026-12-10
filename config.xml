@@ -4,7 +4,6 @@
     <description>بازی سیارک شکن</description>
     <author email="you@example.com" href="https://github.com/Hooshsakhteh">Hooshsakhteh</author>
     <content src="index.html" />
-    <icon src="icon.png" />
     
     <platform name="android">
         <preference name="android-targetSdkVersion" value="35" />
