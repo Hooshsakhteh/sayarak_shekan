@@ -1,48 +1,38 @@
 name: Build Signed APK
-
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
         node-version: '20'
-
     - name: Setup Java
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
         java-version: '17'
-
     - name: Install Cordova
       run: npm install -g cordova
-
     - name: Install dependencies
       run: npm install
-
     - name: Add Android platform
       run: cordova platform add android
-
-    - name: Create Keystore
+    - name: Decode Keystore
       run: |
-        keytool -genkey -v -keystore app.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Sayarak, OU=Dev, O=Hooshsakhteh, L=Tehran, S=Tehran, C=IR"
-
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app.keystore
     - name: Build APK
       run: |
         cordova build android --release -- --packageType=apk -- \
           --keystore=app.keystore \
-          --storePassword=123456 \
-          --alias=upload \
-          --password=123456
-
+          --storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }} \
+          --alias=${{ secrets.KEYSTORE_ALIAS }} \
+          --password=${{ secrets.KEYSTORE_KEY_PASSWORD }}
     - name: Find and Upload APK
       uses: actions/upload-artifact@v4
       with:
