@@ -7,7 +7,11 @@
 </head>
 <body>
 <style>
-
+/* perf: kill heavy fx on phone */
+.nebula,.stars2{display:none!important}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#game,.card,.panel,.modal{box-shadow:none!important}
+.ans-btn,.power,.particle,.spark,.lvl-btn{text-shadow:none!important;box-shadow:none!important}
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; height: 100%; }
   body {
