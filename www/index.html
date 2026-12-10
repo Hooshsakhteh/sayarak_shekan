@@ -1746,7 +1746,7 @@
   }
   function explode(a) {
     // سقف تعداد ذرات روی گوشی ضعیف: اگر صحنه شلوغ است انفجار سبک بزن
-    const busy = field.querySelectorAll('.particle,.spark').length > 50;
+    const busy = field.querySelectorAll('.particle,.spark').length > 20;
     const scale = busy ? .5 : 1;
     const fx = SHOP.shape.items[save.equip.shape] || SHOP.shape.items.cute;
     let cols = fx.boom;
