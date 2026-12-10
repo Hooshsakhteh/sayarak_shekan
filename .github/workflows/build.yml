@@ -42,9 +42,11 @@ jobs:
           --storePassword='${{ secrets.KEYSTORE_STORE_PASSWORD }}' \
           --alias='${{ secrets.KEYSTORE_ALIAS }}' \
           --password='${{ secrets.KEYSTORE_KEY_PASSWORD }}'
+        cd platforms/android
+        ./gradlew assembleRelease
 
     - name: Upload Release APK
       uses: actions/upload-artifact@v4
       with:
-        name: app-release
+        name: app-release-apk
         path: platforms/android/app/build/outputs/apk/release/app-release.apk
