@@ -1,40 +1,16 @@
-name: Build Signed APK
+name: Make Keystore Base64
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 jobs:
-  build:
+  gen:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-    - name: Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '17'
-    - name: Install Cordova
-      run: npm install -g cordova
-    - name: Install dependencies
-      run: npm install
-    - name: Add Android platform
-      run: cordova platform add android
-    - name: Decode Keystore
-      run: |
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app.keystore
-    - name: Build APK
-      run: |
-        cordova build android --release -- --packageType=apk -- \
-          --keystore=app.keystore \
-          --storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }} \
-          --alias=${{ secrets.KEYSTORE_ALIAS }} \
-          --password=${{ secrets.KEYSTORE_KEY_PASSWORD }}
-    - name: Find and Upload APK
-      uses: actions/upload-artifact@v4
-      with:
-        name: final-apk-zip
-        path: platforms/android/app/build/outputs/apk/release/
+      - name: Make keystore from secrets
+        run: |
+          keytool -genkey -v -keystore mykey.keystore -alias ${{ secrets.KEYSTORE_ALIAS }} -keyalg RSA -keysize 2048 -validity 10000 -storepass ${{ secrets.KEYSTORE_STORE_PASSWORD }} -keypass ${{ secrets.KEYSTORE_KEY_PASSWORD }} -dname "CN=Sayarak, OU=Dev, O=Hooshsakhteh, L=Tehran, S=Tehran, C=IR"
+          base64 -w 0 mykey.keystore > keystore-base64.txt
+      - name: Upload base64
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore-base64
+          path: keystore-base64.txt
