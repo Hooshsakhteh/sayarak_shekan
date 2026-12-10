@@ -1,0 +1,17 @@
+{
+  "name": "sayarak-shekan",
+  "displayName": "سیارک شکن",
+  "version": "1.0.0",
+  "description": "بازی سیارک شکن",
+  "author": "Hooshsakhteh",
+  "license": "MIT",
+  "devDependencies": {
+    "cordova": "^12.0.0"
+  },
+  "dependencies": {
+    "cordova-android": "^14.0.0"
+  },
+  "cordova": {
+    "platforms": ["android"]
+  }
+}
