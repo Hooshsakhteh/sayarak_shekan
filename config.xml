@@ -1,10 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="ir.hooshsakhteh.sayarakshekan" version="1.0.2" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="ir.hooshsakhteh.sayarakshekan" version="1.0.3" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>سیارک شکن</name>
     <description>بازی سیارک شکن</description>
     <author email="you@example.com" href="https://github.com/Hooshsakhteh">Hooshsakhteh</author>
     <content src="index.html" />
     <icon src="www/icon.png" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="myket:*" />
     <platform name="android">
         <icon src="www/icon.png" />
         <preference name="android-targetSdkVersion" value="35" />
