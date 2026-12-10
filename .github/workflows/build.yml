@@ -31,20 +31,20 @@ jobs:
     - name: Add Android platform
       run: cordova platform add android
 
-    - name: Decode Keystore
+    - name: Create Keystore
       run: |
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app.keystore
+        keytool -genkey -v -keystore app.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Sayarak, OU=Dev, O=Hooshsakhteh, L=Tehran, S=Tehran, C=IR"
 
-    - name: Build Signed APK
+    - name: Build APK
       run: |
         cordova build android --release -- --packageType=apk -- \
           --keystore=app.keystore \
-          --storePassword='${{ secrets.KEYSTORE_STORE_PASSWORD }}' \
-          --alias='${{ secrets.KEYSTORE_ALIAS }}' \
-          --password='${{ secrets.KEYSTORE_KEY_PASSWORD }}'
+          --storePassword=123456 \
+          --alias=upload \
+          --password=123456
 
-    - name: Upload APK File
+    - name: Find and Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: final-signed-apk
-        path: platforms/android/app/build/outputs/apk/release/app-release.apk
+        name: final-apk-zip
+        path: platforms/android/app/build/outputs/apk/release/
