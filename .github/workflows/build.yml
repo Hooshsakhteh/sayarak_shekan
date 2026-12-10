@@ -1,0 +1,50 @@
+name: Build Signed Release APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
+    - name: Install Cordova
+      run: npm install -g cordova
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Add Android platform
+      run: cordova platform add android
+
+    - name: Decode Keystore
+      run: |
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > release.jks
+
+    - name: Build Signed Release APK
+      run: |
+        cordova build android --release -- \
+          --keystore=release.jks \
+          --storePassword='${{ secrets.KEYSTORE_STORE_PASSWORD }}' \
+          --alias='${{ secrets.KEYSTORE_ALIAS }}' \
+          --password='${{ secrets.KEYSTORE_KEY_PASSWORD }}'
+
+    - name: Upload Release APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-release
+        path: platforms/android/app/build/outputs/apk/release/app-release.apk
