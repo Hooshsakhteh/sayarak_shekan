@@ -31,17 +31,17 @@ jobs:
     - name: Add Android platform
       run: cordova platform add android
 
-    - name: Generate Keystore Automatically
+    - name: Decode Keystore
       run: |
-        keytool -genkey -v -keystore app.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Sayarak, OU=Dev, O=Hooshsakhteh, L=Tehran, S=Tehran, C=IR"
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app.keystore
 
     - name: Build Signed APK
       run: |
         cordova build android --release -- --packageType=apk -- \
           --keystore=app.keystore \
-          --storePassword=123456 \
-          --alias=upload \
-          --password=123456
+          --storePassword='${{ secrets.KEYSTORE_STORE_PASSWORD }}' \
+          --alias='${{ secrets.KEYSTORE_ALIAS }}' \
+          --password='${{ secrets.KEYSTORE_KEY_PASSWORD }}'
 
     - name: Upload APK File
       uses: actions/upload-artifact@v4
