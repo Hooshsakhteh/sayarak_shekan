@@ -1,4 +1,4 @@
-name: Build Signed Release APK
+name: Build Signed APK
 
 on:
   push:
@@ -31,20 +31,20 @@ jobs:
     - name: Add Android platform
       run: cordova platform add android
 
-    - name: Decode Keystore
+    - name: Decode Keystore to File
       run: |
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > release.jks
+        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app.keystore
 
-    - name: Build Signed Release APK
+    - name: Build Signed APK
       run: |
-        cordova build android --release -- \
-          --keystore=release.jks \
+        cordova build android --release -- --packageType=apk -- \
+          --keystore=app.keystore \
           --storePassword='${{ secrets.KEYSTORE_STORE_PASSWORD }}' \
           --alias='${{ secrets.KEYSTORE_ALIAS }}' \
           --password='${{ secrets.KEYSTORE_KEY_PASSWORD }}'
 
-    - name: Upload All Outputs
+    - name: Upload APK File
       uses: actions/upload-artifact@v4
       with:
-        name: final-app-zip
-        path: platforms/android/app/build/outputs/
+        name: final-signed-apk
+        path: platforms/android/app/build/outputs/apk/release/app-release.apk
